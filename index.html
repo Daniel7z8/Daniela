@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daniela</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    /* Fondo: gradiente de rosa suave */
+    background: linear-gradient(180deg, #ffb6c1 0%, #ffd1dc 50%, #fff0f5 100%);
+    font-family: 'Poppins', sans-serif;
+    color: #fff; /* Este color se mantendrá para los elementos no afectados por los cambios de texto */
+  }
+
+  /* --- Animación del fondo (nubes rosadas suaves) --- */
+  .background {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.4), transparent 60%);
+    animation: moveBg 40s linear infinite;
+  }
+
+  @keyframes moveBg {
+    from { transform: translate(0,0); }
+    to { transform: translate(-50%, -50%); }
+  }
+
+  /* NOTA: Se ha eliminado el CSS para los corazones (.heart, ::before, ::after, @keyframes floatHeart) */
+
+  /* --- Mariposas flotando --- */
+  .butterfly {
+    position: absolute;
+    width: 40px;
+    height: 30px;
+    background: linear-gradient(90deg, #ff69b4, #ffb6c1);
+    border-radius: 50%;
+    animation: fly 10s linear infinite;
+    opacity: 0.8;
+  }
+
+  .butterfly::after {
+    content: "";
+    position: absolute;
+    width: 40px;
+    height: 30px;
+    background: linear-gradient(90deg, #ffa7c4, #ffc8dd);
+    border-radius: 50%;
+    left: 40px;
+  }
+
+  @keyframes fly {
+    0% { transform: translate(0,100vh) rotate(0deg); }
+    50% { transform: translate(50vw,50vh) rotate(15deg); }
+    100% { transform: translate(100vw,-10vh) rotate(-15deg); }
+  }
+
+  /* --- Flores rotando --- */
+  .flower {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle, #ff9ec6 40%, #ff70a6 70%);
+    border-radius: 50%;
+    animation: spinFlower 12s linear infinite;
+    opacity: 0.7;
+  }
+
+  @keyframes spinFlower {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.3); }
+    100% { transform: rotate(360deg) scale(1); }
+  }
+
+  /* --- Mensaje principal --- */
+  .message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 90%;
+    max-width: 700px;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    background: rgba(255, 182, 193, 0.4);
+    backdrop-filter: blur(8px);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    padding: 50px 60px;
+    border-radius: 25px;
+    box-shadow: 0 0 40px rgba(255, 192, 203, 0.5);
+    animation: fadeIn 3s ease;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translate(-50%, -60%);}
+    to {opacity: 1; transform: translate(-50%, -50%);}
+  }
+
+  .message h1 {
+    font-size: 3em;
+    margin-bottom: 15px;
+    /* Color de texto cambiado a un tono más oscuro para visibilidad */
+    color: #8b008b; /* Dark Magenta/Maroon */
+    text-shadow: 0 0 10px #ffbde0, 0 0 30px #ff9dc0;
+    animation: glow 2.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    0% { text-shadow: 0 0 10px #ffcce0, 0 0 20px #ffaad6; }
+    100% { text-shadow: 0 0 20px #fff, 0 0 40px #ffcce0; }
+  }
+
+  .message p {
+    font-size: 1.2em;
+    line-height: 1.7em;
+    /* Color de texto cambiado a un tono más oscuro para visibilidad */
+    color: #4b0082; /* Dark Violet/Indigo */
+    opacity: 0;
+    animation: slideUp 2.5s ease forwards;
+    animation-delay: 1.8s;
+  }
+
+  @keyframes slideUp {
+    from {opacity: 0; transform: translateY(30px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  /* --- Brillos --- */
+  .sparkle {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    opacity: 0.8;
+    animation: sparkle 2s infinite ease-in-out;
+  }
+
+  @keyframes sparkle {
+    0%, 100% {opacity: 0.2; transform: scale(0.7);}
+    50% {opacity: 1; transform: scale(1.3);}
+  }
+</style>
+</head>
+<body>
+
+<div class="background"></div>
+
+<div class="message">
+  <h1>Daniela </h1>
+  <p>
+    Quería darte las gracias por tu amistad y por todo lo compartido durante este tiempo.
+    Ha sido muy bonito conocerte, reír juntos y pasar buenos momentos.
+    Eres una persona alegre, divertida y con una energía que siempre anima a los demás.
+    <br><br>
+    Me alegra haber coincidido contigo, y aunque las cosas cambien,
+    siempre recordaré con cariño cada momento compartido.
+    <br><br>
+    Te deseo lo mejor en todo lo que venga,
+    que sigas cumpliendo tus metas y rodeada de personas que te valoren.
+    <br><br>
+    Gracias por ser mi amiga y por estar ahí cuando más se necesitaba.
+    Cuídate mucho y hasta pronto 💕
+  </p>
+</div>
+
+<script>
+  // NOTA: Se ha eliminado el script para los corazones flotantes.
+
+  // --- Mariposas ---
+  const butterflyCount = 10;
+  for (let i = 0; i < butterflyCount; i++) {
+    const b = document.createElement("div");
+    b.classList.add("butterfly");
+    b.style.top = Math.random() * 100 + "vh";
+    b.style.left = Math.random() * 100 + "vw";
+    b.style.animationDuration = 8 + Math.random() * 5 + "s";
+    document.body.appendChild(b);
+  }
+
+  // --- Flores girando ---
+  const flowerCount = 25;
+  for (let i = 0; i < flowerCount; i++) {
+    const f = document.createElement("div");
+    f.classList.add("flower");
+    f.style.top = Math.random() * 100 + "vh";
+    f.style.left = Math.random() * 100 + "vw";
+    f.style.width = f.style.height = 15 + Math.random() * 25 + "px";
+    f.style.animationDuration = 10 + Math.random() * 10 + "s";
+    document.body.appendChild(f);
+  }
+
+  // --- Brillos suaves ---
+  const sparkleCount = 40;
+  for (let i = 0; i < sparkleCount; i++) {
+    const sp = document.createElement("div");
+    sp.classList.add("sparkle");
+    sp.style.width = sp.style.height = 2 + Math.random() * 4 + "px";
+    sp.style.top = Math.random() * 100 + "vh";
+    sp.style.left = Math.random() * 100 + "vw";
+    sp.style.animationDuration = 2 + Math.random() * 3 + "s";
+    document.body.appendChild(sp);
+  }
+</script>
+
+</body>
+</html>
